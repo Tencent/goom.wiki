@@ -387,3 +387,20 @@ func TestGetTelFromRedis(t *testing.T) {
 	}
 }
 ```
+
+
+#### 方案三
+还有一种办法： 使用miniredis 模拟一个本地的Redis, 在测试方法init 时启动一个 miniredis 生成一个本地可用的IP，然后用redis.NewClientProxy 连接就行。
+这样这个Redis就可以直接读写，
+```
+import "github.com/alicebob/miniredis"
+
+//run mini Redis
+s, err := miniredis.Run()
+if err != nil {
+   panic(err)
+}
+
+redisarr := "ip://" + s.Addr()
+rediscliOK = redis.NewClientProxy("trpc.redis.server.service", client.WithTarget(redisarr))
+```
