@@ -55,3 +55,7 @@
 解决方案: 
 1. 对参数添加持有指针引用
 2. 对参数进行深拷贝
+
+
+# Contributor
+@yongfuchen、@adrewchen、@ivyyi、@ianqu、@miliao
