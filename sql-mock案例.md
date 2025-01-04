@@ -1,5 +1,5 @@
 sql.go:
-`
+```
 package example
 
 import (
@@ -23,10 +23,10 @@ func CallSQLQuery(db *gorm.DB, code string) (uint, error) {
 
 	return product.Price, nil
 }
-`
+```
 
 sql_test.go:
-`
+```
 package example
 
 import (
@@ -61,4 +61,4 @@ func TestSQLQuery(t *testing.T) {
 	assert.Equal(t, uint(1), price)
 	assert.NoError(t, err)
 }
-`
+```
